@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBrain Clipper</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 380px;
+      min-height: 200px;
+      max-height: 600px;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      /* 为底部固定区域留出空间 */
+      padding-bottom: 110px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid #334155;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .version-badge {
+      margin-left: auto;
+      padding: 4px 8px;
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #f43f5e;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #334155;
+    }
+
+    .card-label {
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      color: #f1f5f9;
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .card-value.truncate {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #e2e8f0;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #f43f5e;
+    }
+
+    input[type="text"]::placeholder {
+      color: #64748b;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .status.info {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .status.success {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .status.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .status.warning {
+      background: rgba(234, 179, 8, 0.15);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    /* 媒体预览区域 */
+    .media-section {
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .image-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .image-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 图片上的 + 号按钮 */
+    .add-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      border: 2px solid rgba(255,255,255,0.3);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.2s;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      box-shadow: 0 2px 6px rgba(244, 63, 94, 0.4);
+    }
+
+    .add-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 3px 10px rgba(244, 63, 94, 0.6);
+    }
+
+    .add-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 媒体列表项 */
+    .media-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      background: #0f172a;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      min-height: 44px;
+    }
+
+    .media-item-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .media-item-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .media-item-label {
+      color: #e2e8f0;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 媒体列表项上的 + 号按钮 */
+    .media-item .add-btn {
+      position: relative;
+      top: auto;
+      right: auto;
+      flex-shrink: 0;
+    }
+
+    .settings-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 12px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .settings-btn:hover {
+      color: #94a3b8;
+    }
+
+    .settings-panel {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #334155;
+      margin-top: 8px;
+    }
+
+    .settings-panel.hidden {
+      display: none;
+    }
+
+    .settings-row {
+      margin-bottom: 10px;
+    }
+
+    .settings-row label {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 380px;
+      padding: 10px 16px 12px;
+      text-align: center;
+      background: linear-gradient(to top, #0f172a 0%, #0f172a 85%, transparent 100%);
+      border-top: 1px solid #334155;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer .btn {
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .footer .settings-btn {
+      padding: 4px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🧠</div>
+    <h1>GBrain Clipper</h1>
+    <span class="version-badge" id="versionBadge">v...</span>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <div class="card-label">当前页面</div>
+      <div class="card-value" id="pageUrl">加载中...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">内容标题</div>
+      <div class="card-value truncate" id="pageTitle">加载中...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">标签（用逗号分隔）</div>
+      <input type="text" id="tags" placeholder="例如：素材, 灵感, 待读">
+    </div>
+
+    <!-- 媒体预览区域 -->
+    <div id="mediaPreview"></div>
+
+    <div class="status info" id="status">准备就绪</div>
+
+    <div class="settings-panel hidden" id="settingsPanel">
+      <div class="settings-row">
+        <label>API 端点</label>
+        <input type="text" id="apiEndpoint" placeholder="http://localhost:9876">
+      </div>
+      <button class="btn" id="saveSettings" style="margin-top: 8px;">
+        保存设置
+      </button>
+    </div>
+  </div>
+
+  <!-- 底部固定操作栏 -->
+  <div class="footer">
+    <button class="btn" id="saveBtn">
+      <span>🚀</span> 一键收录
+    </button>
+    <button class="settings-btn" id="settingsBtn">
+      ⚙️ 设置 API 端点
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

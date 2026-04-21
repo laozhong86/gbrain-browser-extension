@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBrain + 按钮测试</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    h1 {
+      color: #f43f5e;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      margin-bottom: 40px;
+    }
+    .section {
+      margin-bottom: 60px;
+    }
+    .section h2 {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .media-item {
+      background: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .media-item img,
+    .media-item video {
+      width: 100%;
+      display: block;
+    }
+    .media-info {
+      padding: 12px 16px;
+    }
+    .media-info h3 {
+      margin: 0 0 4px 0;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .media-info p {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .audio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .audio-item {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #334155;
+    }
+    .audio-item audio {
+      width: 100%;
+    }
+    .note {
+      background: #1e293b;
+      border-left: 4px solid #f43f5e;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 40px;
+    }
+    .note p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .note strong {
+      color: #f43f5e;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 GBrain Clipper + 按钮测试</h1>
+  <p class="subtitle">将鼠标悬停在媒体元素上查看 + 按钮效果</p>
+
+  <div class="note">
+    <p><strong>测试说明：</strong>安装 GBrain Clipper 扩展后，将鼠标悬停在以下图片、视频、音频元素上，会在元素内侧右上角显示一个红色的 + 按钮。点击按钮即可收录该媒体到 GBrain。</p>
+  </div>
+
+  <div class="section">
+    <h2>🖼️ 图片测试</h2>
+    <div class="media-grid">
+      <div class="media-item">
+        <img src="https://picsum.photos/400/300?random=1" alt="测试图片 1" width="400" height="300">
+        <div class="media-info">
+          <h3>测试图片 1</h3>
+          <p>尺寸: 400x300</p>
+        </div>
+      </div>
+      <div class="media-item">
+        <img src="https://picsum.photos/400/300?random=2" alt="测试图片 2" width="400" height="300">
+        <div class="media-info">
+          <h3>测试图片 2</h3>
+          <p>尺寸: 400x300</p>
+        </div>
+      </div>
+      <div class="media-item">
+        <img src="https://picsum.photos/400/300?random=3" alt="测试图片 3" width="400" height="300">
+        <div class="media-info">
+          <h3>测试图片 3</h3>
+          <p>尺寸: 400x300</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🎬 视频测试</h2>
+    <div class="media-grid">
+      <div class="media-item">
+        <video controls poster="https://picsum.photos/400/225?random=4" width="400" height="225">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+        </video>
+        <div class="media-info">
+          <h3>Big Buck Bunny</h3>
+          <p>类型: MP4 视频</p>
+        </div>
+      </div>
+      <div class="media-item">
+        <video controls width="400" height="225">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+        </video>
+        <div class="media-info">
+          <h3>Elephants Dream</h3>
+          <p>类型: MP4 视频</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🎵 音频测试</h2>
+    <div class="audio-list">
+      <div class="audio-item">
+        <audio controls>
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+        <div class="media-info" style="padding: 8px 0 0 0;">
+          <h3>SoundHelix Song 1</h3>
+          <p>类型: MP3 音频</p>
+        </div>
+      </div>
+      <div class="audio-item">
+        <audio controls>
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+        </audio>
+        <div class="media-info" style="padding: 8px 0 0 0;">
+          <h3>SoundHelix Song 2</h3>
+          <p>类型: MP3 音频</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>✨ 功能特性</h2>
+    <ul style="color: #94a3b8; line-height: 2;">
+      <li>+ 按钮显示在媒体元素<strong>内侧右上角</strong></li>
+      <li>鼠标悬停时按钮<strong>淡入并放大</strong></li>
+      <li>鼠标离开时按钮<strong>淡出并缩小</strong></li>
+      <li>不同类型媒体有<strong>不同颜色指示点</strong>：
+        <ul>
+          <li>🔵 蓝色 - 图片</li>
+          <li>🟣 紫色 - 视频</li>
+          <li>🟢 绿色 - 音频</li>
+        </ul>
+      </li>
+      <li>点击按钮后显示<strong>收录成功提示</strong></li>
+    </ul>
+  </div>
+
+  <script>
+    // 模拟 content script 的 + 按钮功能（用于测试）
+    // 实际使用时由扩展的 content.js 注入
+    console.log('测试页面已加载');
+  </script>
+</body>
+</html>
